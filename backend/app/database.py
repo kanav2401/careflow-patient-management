@@ -10,6 +10,8 @@ elif settings.DATABASE_URL.startswith("postgres"):
     connect_args["connect_timeout"] = 10
 
 database_url = settings.DATABASE_URL
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
 if database_url.startswith("postgres") and "sslmode" not in database_url:
     separator = "&" if "?" in database_url else "?"
     database_url = f"{database_url}{separator}sslmode=require"
