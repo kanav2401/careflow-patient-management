@@ -103,5 +103,19 @@ def health_check():
     }
 
 
+@app.get("/api/debug-db")
+def debug_db():
+    import traceback
+    from sqlalchemy import text
+    from app.database import SessionLocal
+    try:
+        db = SessionLocal()
+        db.execute(text("SELECT 1"))
+        db.close()
+        return {"success": True, "message": "db ok"}
+    except Exception:
+        return {"success": False, "message": traceback.format_exc()[-2000:]}
+
+
 app.include_router(patients_router)
 app.include_router(options_router)
