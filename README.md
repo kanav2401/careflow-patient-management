@@ -9,10 +9,10 @@ A production-style hospital administration web application for managing admitted
 
 | Resource | URL |
 |---|---|
-| Frontend (Vercel) | _Awaiting deployment_ |
-| Backend (Render) | _Awaiting deployment_ |
-| Swagger API Docs | _Awaiting deployment_ (`/docs` on the backend URL) |
-| ReDoc | _Awaiting deployment_ (`/redoc` on the backend URL) |
+| Frontend (Vercel) | https://careflow-patient-management.vercel.app |
+| Backend (Render) | https://careflow-backend-njqj.onrender.com |
+| Swagger API Docs | https://careflow-backend-njqj.onrender.com/docs |
+| ReDoc | https://careflow-backend-njqj.onrender.com/redoc |
 
 ## Features
 
