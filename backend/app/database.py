@@ -6,6 +6,8 @@ from app.config import settings
 connect_args = {}
 if settings.DATABASE_URL.startswith("sqlite"):
     connect_args["check_same_thread"] = False
+elif settings.DATABASE_URL.startswith("postgres"):
+    connect_args["connect_timeout"] = 10
 
 database_url = settings.DATABASE_URL
 if database_url.startswith("postgres") and "sslmode" not in database_url:
