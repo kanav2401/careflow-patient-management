@@ -25,7 +25,11 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
-    Base.metadata.create_all(bind=engine)
+    try:
+        Base.metadata.create_all(bind=engine)
+    except Exception as exc:
+        import logging
+        logging.getLogger("careflow").error("Database initialization failed: %s", exc)
 
 
 @app.exception_handler(RequestValidationError)
@@ -83,14 +87,17 @@ def health_check():
         db.execute(text("SELECT 1"))
         db.close()
         database_status = "connected"
-    except Exception:
+        db_error = None
+    except Exception as exc:
         database_status = "disconnected"
+        db_error = str(exc)[:300]
     return {
         "success": True,
         "message": "Health check",
         "data": {
             "status": "ok",
             "database": database_status,
+            "database_error": db_error,
             "environment": settings.APP_ENV,
         },
     }
