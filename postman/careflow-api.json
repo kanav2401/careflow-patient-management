@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "CareFlow Patient Management API",
+    "description": "API collection for the CareFlow Patient Admission Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "App Info",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/"
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Dropdown Options",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/options"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "List Patients",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/patients?search=&ward=&department=&doctor=&status=&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "patients"],
+              "query": [
+                { "key": "search", "value": "" },
+                { "key": "ward", "value": "" },
+                { "key": "department", "value": "" },
+                { "key": "doctor", "value": "" },
+                { "key": "status", "value": "" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/stats"
+          }
+        },
+        {
+          "name": "Get Patient By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/1"
+          }
+        },
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Verma\",\n  \"age\": 30,\n  \"gender\": \"Male\",\n  \"ward\": \"General Ward\",\n  \"department\": \"Cardiology\",\n  \"doctor\": \"Dr. Rohan Mehta\",\n  \"admission_date\": \"2026-12-01\",\n  \"status\": \"Admitted\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients"
+          }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Verma\",\n  \"age\": 31,\n  \"gender\": \"Male\",\n  \"ward\": \"ICU\",\n  \"department\": \"Cardiology\",\n  \"doctor\": \"Dr. Ananya Verma\",\n  \"admission_date\": \"2026-12-01\",\n  \"status\": \"Admitted\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/1"
+          }
+        },
+        {
+          "name": "Discharge Patient",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/patients/1/discharge"
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/patients/1"
+          }
+        }
+      ]
+    }
+  ]
+}
